@@ -1,9 +1,5 @@
 import { frac } from "solver-math/fraction";
-import {
-  allowsEqual,
-  biggerSide,
-  inequationText,
-} from "solver-math/inequation";
+import { biggerSide, inequationText } from "solver-math/inequation";
 import { sideTokens, type Token } from "solver-math/tokens";
 import { useT, type MessageKey } from "../i18n";
 import { useSolver, type DrawingMode } from "../store";
@@ -35,15 +31,12 @@ export default function Drawing() {
   if (inequation === undefined) return null;
 
   const { variable, relation } = inequation;
-  const orEqual = allowsEqual(relation);
   const sides = {
     left: sideTokens(inequation.left),
     right: sideTokens(inequation.right),
     variable,
     relation,
     bigger: biggerSide(relation),
-    biggerLabel: t(orEqual ? "drawing.biggerOrEqual" : "drawing.bigger"),
-    smallerLabel: t(orEqual ? "drawing.smallerOrEqual" : "drawing.smaller"),
   };
 
   return (
@@ -68,6 +61,8 @@ export default function Drawing() {
         role="img"
         aria-label={inequationText(inequation)}
       >
+        {/* How the left side compares to the right one, in words. */}
+        <p class="drawing__relation">{t(`drawing.${relation}`)}</p>
         {drawingMode === "scale" ? (
           <ScaleDrawing {...sides} />
         ) : (

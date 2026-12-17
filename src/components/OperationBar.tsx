@@ -9,8 +9,8 @@ import { errorKey, useT, type MessageKey } from "../i18n";
 import { useSolver } from "../store";
 import KaTeX from "./KaTeX";
 
-// The fourth operation divides, but is written "× 1/□": dividing by a number
-// is multiplying by its inverse.
+// The control shows ÷, but the history writes a division as "× 1/n":
+// dividing by a number is multiplying by its inverse.
 const KINDS: readonly {
   kind: OperationKind;
   tex: string;
@@ -19,7 +19,7 @@ const KINDS: readonly {
   { kind: "add", tex: "+", label: "op.add" },
   { kind: "sub", tex: "-", label: "op.sub" },
   { kind: "mul", tex: "\\times", label: "op.mul" },
-  { kind: "div", tex: "\\times\\tfrac{1}{\\square}", label: "op.div" },
+  { kind: "div", tex: "\\div", label: "op.div" },
 ];
 
 export default function OperationBar() {

@@ -1,6 +1,6 @@
 import { relationTex } from "solver-math/inequation";
 import KaTeX from "./KaTeX";
-import Side, { SideTag, type SidesProps } from "./Side";
+import Side, { type SidesProps } from "./Side";
 
 /**
  * A balance scale that leans towards the bigger side. The beam and the two
@@ -14,8 +14,6 @@ export default function ScaleDrawing({
   variable,
   relation,
   bigger,
-  biggerLabel,
-  smallerLabel,
 }: SidesProps) {
   const sides = [
     { name: "left", tokens: left },
@@ -25,23 +23,16 @@ export default function ScaleDrawing({
   return (
     <div class={`scale scale--${bigger}`}>
       <div class="scale__pans">
-        {sides.map((side) => {
-          const isBigger = side.name === bigger;
-          return (
-            <div
-              key={side.name}
-              class={`scale__side scale__side--${isBigger ? "bigger" : "smaller"}`}
-            >
-              <SideTag
-                bigger={isBigger}
-                label={isBigger ? biggerLabel : smallerLabel}
-              />
-              <div class="scale__pan">
-                <Side tokens={side.tokens} variable={variable} />
-              </div>
-            </div>
-          );
-        })}
+        {sides.map((side) => (
+          <div
+            key={side.name}
+            class={`scale__pan scale__pan--${
+              side.name === bigger ? "bigger" : "smaller"
+            }`}
+          >
+            <Side tokens={side.tokens} variable={variable} />
+          </div>
+        ))}
         <KaTeX class="scale__relation" tex={relationTex(relation)} />
       </div>
       <svg
